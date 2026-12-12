@@ -109,6 +109,9 @@ public final class GameSession {
         r.setCamera(cam)
         scene.draw(r, eye: cam.eye)
         for car in race.cars {
+            meshes.mesh(car).drawShadow(r, x: car.x, y: car.y, z: car.z, heading: car.heading)
+        }
+        for car in race.cars {
             if car.isPlayer && cameraMode == 1 { continue }   // no car in front of the onboard camera
             let m = meshes.mesh(car)
             m.draw(r, x: car.x, y: car.y, z: car.z, heading: car.heading, steer: car.steerVisual)
