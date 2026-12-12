@@ -15,6 +15,12 @@ no Swift Playgrounds and no Xcode.
 - **Drivers:** eight AI cars that brake for the corner ahead, look for traffic,
   hold a lane when blocked and change lane to pass. They keep a gap to the car
   in front instead of piling into it.
+- **Cars:** a detailed Formula 1 model: tapered nose, three-element front
+  wing, sidepods, engine cover, airbox, halo, beam wing, rain light and four
+  round wheels with rims. Each team has its own colour.
+- **Scenery:** a real landscape all around the circuit, built from geometry:
+  a ring of grassy hills, snow-capped mountains behind them, the sun in the
+  sky and a fog-free plain to the horizon. There is no background picture.
 - **Cameras:** chase, onboard, TV and trackside. Press `C` to change.
 - **Controls:** keyboard and mouse on a PC, touch on a Windows tablet.
 
@@ -79,7 +85,7 @@ Player physics (test autopilot): best lap 44.7 s, stays on the circuit
 ```
 Package.swift              package definition, two executables
 Sources/RacingCore/        track model and race simulation (no graphics)
-Sources/RacingRender/      software renderer, scene, car mesh, HUD
+Sources/RacingRender/      renderer, landscape, car model, HUD
 Sources/RacingApp/         Win32 window, input, main loop
 Sources/RacingSim/         headless check and still frames
 .vscode/                   build and run tasks, debug launch entries
