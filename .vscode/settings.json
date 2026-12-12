@@ -1,0 +1,8 @@
+{
+  "swift.path": "swift",
+  "swift.buildPath": ".build",
+  "editor.formatOnSave": false,
+  "files.exclude": {
+    ".build": true
+  }
+}
