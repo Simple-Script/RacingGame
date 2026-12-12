@@ -115,9 +115,38 @@ public final class Renderer {
     // MARK: - 3D
 
     public func triangle(_ a: Vec3, _ b: Vec3, _ c: Vec3, _ colourValue: UInt32, emissive: Bool = false) {
-        let va = view(a), vb = view(b), vc = view(c)
-        if va.z < near || vb.z < near || vc.z < near { return }
+        // clip the triangle against the near plane, so big surfaces that pass
+        // beside or through the camera still draw their visible part
+        var poly = [view(a), view(b), view(c)]
+        var clipped: [Vec3] = []
+        let count = poly.count
+        for i in 0..<count {
+            let p = poly[i]
+            let q = poly[(i + 1) % count]
+            let pIn = p.z >= near
+            let qIn = q.z >= near
+            if pIn { clipped.append(p) }
+            if pIn != qIn {
+                let t = (near - p.z) / (q.z - p.z)
+                clipped.append(Vec3(p.x + (q.x - p.x) * t, p.y + (q.y - p.y) * t, near))
+            }
+        }
+        if clipped.count < 3 { return }
+        poly = clipped
 
+        var fill = colourValue
+        if !emissive {
+            let nearest = poly.map { $0.z }.min() ?? 0
+            let f = min(1.0, max(0.0, (nearest - 900.0) / 6000.0))
+            fill = mixColour(fill, fogColour, f)
+        }
+
+        for k in 1..<(poly.count - 1) {
+            rasterize(poly[0], poly[k], poly[k + 1], fill)
+        }
+    }
+
+    private func rasterize(_ va: Vec3, _ vb: Vec3, _ vc: Vec3, _ fill: UInt32) {
         let sx0 = cxs + va.x * focal / va.z
         let sy0 = cys - va.y * focal / va.z
         let sx1 = cxs + vb.x * focal / vb.z
@@ -135,13 +164,6 @@ public final class Renderer {
         if abs(area) < 1e-9 { return }
 
         let iz0 = 1.0 / va.z, iz1 = 1.0 / vb.z, iz2 = 1.0 / vc.z
-        // fog from distance to the nearest corner
-        let dist = min(va.z, min(vb.z, vc.z))
-        var fill = colourValue
-        if !emissive {
-            let f = min(1.0, max(0.0, (dist - 140.0) / 320.0))
-            fill = mixColour(fill, fogColour, f * f)
-        }
         let invArea = 1.0 / area
 
         colour.withUnsafeMutableBufferPointer { buf in
