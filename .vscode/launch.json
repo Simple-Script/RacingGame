@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "swift",
+      "request": "launch",
+      "name": "Launch RacingGame",
+      "program": "${workspaceFolder}/.build/release/RacingGame.exe",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Build (release)"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "name": "Launch RacingSim (track check)",
+      "program": "${workspaceFolder}/.build/release/RacingSim.exe",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Build (release)"
+    }
+  ]
+}
